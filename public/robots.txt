@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://playa-honda.vercel.app/sitemap.xml
+Sitemap: https://www.brisaymar.es/sitemap.xml

@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://playa-honda.vercel.app/</loc>
+    <loc>https://www.brisaymar.es/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://playa-honda.vercel.app/apartment</loc>
+    <loc>https://www.brisaymar.es/apartment</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playa-honda.vercel.app/gallery</loc>
+    <loc>https://www.brisaymar.es/gallery</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playa-honda.vercel.app/activities</loc>
+    <loc>https://www.brisaymar.es/activities</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://playa-honda.vercel.app/booking</loc>
+    <loc>https://www.brisaymar.es/booking</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://playa-honda.vercel.app/weather</loc>
+    <loc>https://www.brisaymar.es/weather</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

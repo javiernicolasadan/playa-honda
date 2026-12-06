@@ -18,13 +18,11 @@ const titleStyle = {
 //using handleLoadingChange to show spinner 2seg untill pic are showed
 const Activities = ({ isLoading, handleLoadingChange, language }) => {
   
-  useEffect(()=>{
-    handleLoadingChange(true)
-   },[])
-
-  setTimeout(() => {
-    handleLoadingChange(false);
-  }, 500);
+  useEffect(() => {
+    handleLoadingChange(true);
+    const timer = setTimeout(() => handleLoadingChange(false), 500);
+    return () => clearTimeout(timer);
+  }, [handleLoadingChange]);
 
   return (
     <>

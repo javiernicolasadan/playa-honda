@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom"; // Para incluir un enlace de retorno a la página principal
 
 const NotFound = ({ language }) => {

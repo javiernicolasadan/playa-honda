@@ -6,7 +6,7 @@ export const getTranslation = (keys, language) => {
     let translation = translations[language];
     
     for (const key of keyArray) {
-        if (translation.hasOwnProperty(key)) {
+        if (translation != null && Object.prototype.hasOwnProperty.call(translation, key)) {
             translation = translation[key];
         } else {
             return "Translation not found";

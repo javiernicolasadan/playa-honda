@@ -17,9 +17,7 @@ import NotFound from "./components/NotFound";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
-  const handleLoadingChange = (value) => {
-    setIsLoading(value);
-  };
+  const handleLoadingChange = setIsLoading;
   const [language, setLanguage] = useState(() => {
     return localStorage.getItem("language") || "es";
   });

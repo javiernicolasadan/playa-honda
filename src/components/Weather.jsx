@@ -1,8 +1,32 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { getTranslation } from "../services/localizationservice";
 
-// Lazy loading de Chart.js
-const Chart = lazy(() => import("chart.js/auto"));
+const staticTemperatureData = {
+  daytimeTemp: [
+    15.6, 16.1, 17.4, 19, 22.1, 26, 29.3, 29.5, 27.2, 23.8, 19.4, 17.1,
+  ],
+  nighttimeTemp: [
+    11.5, 12, 12.9, 14.7, 17.9, 21.6, 24.5, 25.3, 23.5, 20.1, 15.5, 13.3,
+  ],
+};
+const sunnyDaysData = [19, 17, 18, 18, 25, 26, 28, 26, 22, 21, 19, 19];
+const cloudyDaysData = [7, 8, 7, 7, 5, 4, 5, 6, 6, 8, 8, 8];
+const overcastDaysData = [4, 3, 3, 5, 2, 3, 4, 3, 6, 3, 5, 5];
+
+const getTranslatedMonths = (language) => [
+  getTranslation("weather.jan", language),
+  getTranslation("weather.feb", language),
+  getTranslation("weather.mar", language),
+  getTranslation("weather.apr", language),
+  getTranslation("weather.may", language),
+  getTranslation("weather.jun", language),
+  getTranslation("weather.jul", language),
+  getTranslation("weather.aug", language),
+  getTranslation("weather.sep", language),
+  getTranslation("weather.oct", language),
+  getTranslation("weather.nov", language),
+  getTranslation("weather.dec", language),
+];
 
 const Weather = ({ language }) => {
   const [description, setDescription] = useState();
@@ -12,35 +36,9 @@ const Weather = ({ language }) => {
   const [humidity, setHumidity] = useState();
   const [speedWind, setSpeedWind] = useState();
 
-  const staticTemperatureData = {
-    daytimeTemp: [
-      15.6, 16.1, 17.4, 19, 22.1, 26, 29.3, 29.5, 27.2, 23.8, 19.4, 17.1,
-    ],
-    nighttimeTemp: [
-      11.5, 12, 12.9, 14.7, 17.9, 21.6, 24.5, 25.3, 23.5, 20.1, 15.5, 13.3,
-    ],
-  };
-  const sunnyDaysData = [19, 17, 18, 18, 25, 26, 28, 26, 22, 21, 19, 19];
-  const cloudyDaysData = [7, 8, 7, 7, 5, 4, 5, 6, 6, 8, 8, 8];
-  const overcastDaysData = [4, 3, 3, 5, 2, 3, 4, 3, 6, 3, 5, 5];
-
-  const getTranslatedMonths = () => [
-    getTranslation("weather.jan", language),
-    getTranslation("weather.feb", language),
-    getTranslation("weather.mar", language),
-    getTranslation("weather.apr", language),
-    getTranslation("weather.may", language),
-    getTranslation("weather.jun", language),
-    getTranslation("weather.jul", language),
-    getTranslation("weather.aug", language),
-    getTranslation("weather.sep", language),
-    getTranslation("weather.oct", language),
-    getTranslation("weather.nov", language),
-    getTranslation("weather.dec", language),
-  ];
-
   // Lógica de renderizado de los gráficos
   useEffect(() => {
+    let cancelled = false;
     let tempChart = null;
     let weatherDaysChart = null;
     const renderCharts = async () => {
@@ -49,18 +47,12 @@ const Weather = ({ language }) => {
       const canvasWeather = document.getElementById("weatherDaysChart");
       const ctxWeather = canvasWeather.getContext("2d");
 
-      const translatedMonths = getTranslatedMonths();
+      const translatedMonths = getTranslatedMonths(language);
       const { Chart } = await import("chart.js/auto");
 
-      // Destruir los gráficos previos antes de crear nuevos para evitar errores
-      if (window.tempChart && typeof window.tempChart.destroy === 'function') {
-        window.tempChart.destroy(); 
-      }
-      if (window.weatherDaysChart && typeof window.weatherDaysChart.destroy === 'function') {
-        window.weatherDaysChart.destroy(); 
-      }
+      if (cancelled) return;
 
-      window.tempChart = new Chart(ctxTemp, {
+      tempChart = new Chart(ctxTemp, {
         type: "bar",
         data: {
           labels: translatedMonths,
@@ -107,7 +99,7 @@ const Weather = ({ language }) => {
       },
       });
 
-      window.weatherDaysChart = new Chart(ctxWeather, {
+      weatherDaysChart = new Chart(ctxWeather, {
         type: "bar",
         data: {
           labels: translatedMonths,
@@ -150,7 +142,7 @@ const Weather = ({ language }) => {
     renderCharts();
 
     return () => {
-      // Destruir los gráficos al desmontar el componente para evitar fugas de memoria
+      cancelled = true;
       if (tempChart) tempChart.destroy();
       if (weatherDaysChart) weatherDaysChart.destroy();
     };
@@ -160,7 +152,7 @@ const Weather = ({ language }) => {
   const fetchWeather = async (lang) => {
     try {
       const response = await fetch(
-        `https://backend-playa-honda.vercel.app/api/weather?lat=37.63&lon=-0.84&appid=${process.env.OPENWEATHERMAP_API_KEY}&units=metric&lang=${lang}`
+        `https://backend-playa-honda.vercel.app/api/weather?lat=37.63&lon=-0.84&units=metric&lang=${encodeURIComponent(lang)}`
       );
       if (response.status === 200) {
         const parsed = await response.json();

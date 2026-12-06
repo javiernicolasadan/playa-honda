@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Nav, Navbar, Dropdown } from "react-bootstrap";
 import { Link, useLocation } from "react-router-dom";
 import { useMediaQuery } from "@react-hook/media-query";
@@ -8,11 +8,6 @@ const NavigationBar = ({ language, onLanguageChange }) => {
   const [expanded, setExpanded] = useState(false);
   const isMobile = useMediaQuery("(max-width: 768px)");
   const location = useLocation(); 
-
-  useEffect(() => {
-    // Call getCurrentPageName for logging purposes, without rendering its value
-    getCurrentPageName();
-  }, [location]);
 
   const handleNavbarToggle = () => {
     if (isMobile) {

@@ -12,11 +12,9 @@ const Home = ({
 }) => {
   useEffect(() => {
     handleLoadingChange(true);
-  }, []);
-
-  setTimeout(() => {
-    handleLoadingChange(false);
-  }, 0);
+    const timer = setTimeout(() => handleLoadingChange(false), 0);
+    return () => clearTimeout(timer);
+  }, [handleLoadingChange]);
 
   return (
     <main>

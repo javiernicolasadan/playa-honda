@@ -24,11 +24,9 @@ const Gallery = ({ isLoading, handleLoadingChange, language }) => {
 
   useEffect(() => {
     handleLoadingChange(true);
-  }, []);
-
-  setTimeout(() => {
-    handleLoadingChange(false);
-  }, 200);
+    const timer = setTimeout(() => handleLoadingChange(false), 200);
+    return () => clearTimeout(timer);
+  }, [handleLoadingChange]);
 
   const changeCategory = (categoryKey) => {
     //console.log("Category selected:", categoryKey);

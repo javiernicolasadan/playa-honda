@@ -17,6 +17,6 @@ module.exports = {
       { allowConstantExport: true },
     ],
     'no-undef': "off",
-    "react/prop-types": "skipUndeclared"
+    "react/prop-types": ["error", { skipUndeclared: true }]
   },
 }
